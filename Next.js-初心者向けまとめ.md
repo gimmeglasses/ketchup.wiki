@@ -73,7 +73,7 @@ export async function updateUserAction(input) {
 │  │  │  │  └── RegisterForm.tsx      # フロント責務、Server Action呼び出しのみ
 │  │  │  ├── validations/             # バックエンド責務（Server Action呼び出し時の入力検証）
 │  │  │  │  └── auth.ts               # Zodスキーマ: バックエンド検証、必要に応じてフロントでも型再利用可
-│  │  │  └── __tests__/               # テスト
+│  │  │  └── __tests__/               # テスト（Vitest）
 │  │  │     ├── LoginForm.test.tsx    # フロント責務テスト(UI/イベント)
 │  │  │     └── auth.schema.test.ts   # バックエンド責務テスト(Zod検証)
 
