@@ -52,6 +52,12 @@ export async function updateUserAction(input) {
   - 状態遷移
   - 制約条件
 
+- データアクセス
+  - DB設計・管理
+  - スキーマ設計
+  - マイグレーション（Prisma / Drizzle など）
+  - ORM / クエリ実装
+
 ## ディレクトリで見る境界
 
 ```
