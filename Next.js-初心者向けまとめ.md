@@ -51,7 +51,6 @@ export async function updateUserAction(input) {
   - 業務ルール
   - 状態遷移
   - 制約条件
-
 - データアクセス
   - DB設計・管理
   - スキーマ設計
