@@ -1,4 +1,83 @@
+# フロントエンドとバックエンドの境界
 
+```
+┌──────────────────────┐
+│ Client Component     │ ← フロント
+│ Server Component(UI) │ ← フロント
+├──────────────────────┤ ← 境界線
+│ Server Actions       │ ← バックエンド
+│ Service / Domain     │ ← バックエンド
+│ Repository / DB      │ ← バックエンド
+└──────────────────────┘
+```
+
+## フロントエンドの責務
+
+- UI, UX
+  - レイアウト
+  - スタイリング
+  - アニメーション
+  - ローディング、エラー表示
+- ユーザー操作管理
+  - フォーム入力
+  - ボタン押下
+  - ローカル状態（useState）
+
+```
+<form action={updateUserAction}>
+
+```
+
+- 入力補助
+
+## バックエンドの責務
+
+- Sever Actions
+  - 認証、認可
+  - Zodによる入力検証
+  - ビジネスルール
+  - DB操作
+
+```
+"use server";
+
+export async function updateUserAction(input) {
+  const session = await auth();
+  updateUserSchema.parse(input);
+}
+```
+
+- ビジネスロジック（Service / Domain）
+  - 業務ルール
+  - 状態遷移
+  - 制約条件
+
+## ディレクトリで見る境界
+
+```
+│  ├── app/                           # Next.js App Router: ルーティング/レイアウト（基本はServer Component）
+│  │  ├── /                           # 公開ページグループ（LP等、フロント側表示主体）
+│  │  │  └── page.tsx                 # フロント責務（UI/SSR表示）、バックエンド処理なし
+│  │  ├── (auth)/                     # 認証ページグループ
+│  │  │  ├── login/page.tsx           # ログイン画面（Server Component）: フロント主体、必要に応じてClient ComponentでフォームUI
+│  │  │  └── register/page.tsx        # 会員登録画面（Server Component）: フロント主体、フォームのみClient化
+│  │  ├──── todos/page.tsx            # 認証後ダッシュボード Todo一覧（Server Component）: フロント責務(UI表示)、サーバーで本人データ取得のみ（バックエンド軽量）
+│  │  ├── globals.css                 # グローバルスタイル: フロント責務
+│  │  └── layout.tsx                  # ルートレイアウト（ヘッダ/フッタ/メタ）: フロント主体
+│  │
+│  ├── features/                      # 機能単位でのコロケーション: UI/Actions/Data/Testsをまとめる
+│  │  ├── auth/
+│  │  │  ├── actions.ts               # Server Actions: バックエンド責務（認証処理、Zod検証、Supabase呼び出し、セキュリティ/認可）
+│  │  │  ├── components/              # 認証UI: フロント責務（Client Componentのみ、フォームやボタンなど）
+│  │  │  │  ├── LoginForm.tsx         # フロント責務、Server Action呼び出しのみ
+│  │  │  │  └── RegisterForm.tsx      # フロント責務、Server Action呼び出しのみ
+│  │  │  ├── validations/             # バックエンド責務（Server Action呼び出し時の入力検証）
+│  │  │  │  └── auth.ts               # Zodスキーマ: バックエンド検証、必要に応じてフロントでも型再利用可
+│  │  │  └── __tests__/               # テスト
+│  │  │     ├── LoginForm.test.tsx    # フロント責務テスト(UI/イベント)
+│  │  │     └── auth.schema.test.ts   # バックエンド責務テスト(Zod検証)
+
+```
 
 # サーバーコンポーネント
 
