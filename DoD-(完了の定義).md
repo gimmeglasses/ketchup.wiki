@@ -8,7 +8,7 @@ Definition of Done（完了の定義）
 
 □ 品質
   - PRによるコードレビュー完了（少なくとも1名の承認）
-  - （推奨）GitHub Copilot review、CodeQLの確認、ESLintエラーなし
+  - （推奨）GitHub Copilot review、GitHub static analysis tools (CodeQLの確認、ESLintエラーなし)
 
 □ デモ
   - 開発環境（Vercel）にデプロイ済み
