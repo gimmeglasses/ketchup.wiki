@@ -1,4 +1,3 @@
-
 ***
 Definition of Done（完了の定義）
 ***
@@ -11,9 +10,9 @@ Definition of Done（完了の定義）
   - （推奨）GitHub Copilot review、GitHub static analysis tools (CodeQLの確認、ESLintエラーなし)
 
 □ デモ
-  - 開発環境（Vercel）にデプロイ済み
   - mainブランチにマージ済み
-  - PO（先生）が動作を確認できる状態
+  - Vercelにデプロイ済み
+  - 金曜日の授業(スプリントレビュー)参加者が動作を確認できる状態
 
 □ バグ管理
   - 既知のバグがある場合は、PBI/Issueとして登録済み
@@ -21,7 +20,6 @@ Definition of Done（完了の定義）
 □ ドキュメント
   - READMEの更新（必要な場合）
   - 担当者間で情報共有済み
-
 
 ***
 
